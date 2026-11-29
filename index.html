@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramanan | Professional Video Editor</title>
+<meta name="description" content="Ramanan – professional video editor skilled in CapCut, Premiere Pro and DaVinci Resolve.">
+<style>
+:root{
+  --bg:#0b0b10; --bg2:#12121a; --card:#16161f; --text:#f1f1f6; --muted:#9a9ab0;
+  --accent:#ff4d6d; --accent2:#7c5cff; --line:rgba(255,255,255,.08);
+  --grad:linear-gradient(135deg,var(--accent),var(--accent2));
+}
+:root[data-theme="light"]{
+  --bg:#f6f6fa; --bg2:#ececf4; --card:#ffffff; --text:#14141c; --muted:#5d5d73; --line:rgba(0,0,0,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+.container{width:min(1100px,92%);margin-inline:auto}
+section{padding:96px 0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin-bottom:12px}
+.eyebrow{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px;display:block}
+.sub{color:var(--muted);max-width:620px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* progress bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:200}
+
+/* nav */
+header{position:fixed;top:0;width:100%;z-index:100;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:28px;align-items:center;list-style:none}
+.links a{color:var(--muted);font-size:.95rem;transition:color .2s;position:relative}
+.links a:hover,.links a.active{color:var(--text)}
+.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--grad);border-radius:2px}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+.icon-btn:hover{border-color:var(--accent)}
+#menuBtn{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s;font-size:.95rem}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px -10px var(--accent)}
+.btn.ghost{border-color:var(--line);color:var(--text);background:transparent}
+.btn.ghost:hover{border-color:var(--accent)}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(110px);opacity:.35;z-index:0}
+.hero::before{width:420px;height:420px;background:var(--accent);top:5%;right:-100px;animation:float 9s ease-in-out infinite}
+.hero::after{width:380px;height:380px;background:var(--accent2);bottom:0;left:-120px;animation:float 11s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translateY(40px)}}
+.hero .container{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.82rem;color:var(--muted);margin-bottom:22px;background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 0 #2ecc71;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}}
+.hero h1{font-size:clamp(2.8rem,9vw,6rem);line-height:1.02;font-weight:800;letter-spacing:-.03em}
+.hero .role{font-size:clamp(1.2rem,3vw,1.7rem);margin:18px 0 12px;color:var(--muted);min-height:2.2rem}
+.hero .role b{color:var(--text)}
+.caret{display:inline-block;width:2px;height:1.2em;background:var(--accent);vertical-align:middle;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+
+/* timeline decoration */
+.timeline{margin-top:70px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 16px 18px;position:relative;overflow:hidden}
+.timeline .ruler{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.track{display:flex;gap:6px;margin-bottom:6px;height:26px}
+.clip{border-radius:6px;opacity:.9;transition:filter .2s,transform .2s;cursor:pointer}
+.clip:hover{filter:brightness(1.25);transform:scaleY(1.12)}
+.c1{background:var(--accent)}.c2{background:var(--accent2)}.c3{background:#2bb5a0}.c4{background:#e0a030}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0;animation:play 10s linear infinite;box-shadow:0 0 12px #fff}
+.playhead::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top-color:#fff}
+@keyframes play{from{left:0}to{left:100%}}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:center}
+.avatar{aspect-ratio:1;border-radius:24px;background:var(--grad);display:grid;place-items:center;font-size:clamp(5rem,14vw,9rem);font-weight:800;color:#fff;position:relative;overflow:hidden;box-shadow:0 30px 60px -25px var(--accent2)}
+.avatar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px)}
+.about p{color:var(--muted);margin-bottom:16px}
+.facts{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.fact{border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:12px;font-size:.88rem}
+.fact b{display:block;font-size:.72rem;color:var(--muted);font-weight:500}
+
+/* skills */
+.bg2{background:var(--bg2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 20px 40px -20px var(--accent)}
+.sw{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:1.1rem;color:#fff;margin-bottom:18px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--muted);font-size:.93rem;margin-bottom:18px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:6px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar-label{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:6px}
+
+/* work */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+.filters button{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:8px 18px;border-radius:999px;cursor:pointer;font-size:.88rem;transition:.2s}
+.filters button.on,.filters button:hover{background:var(--grad);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.work{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:transform .3s,opacity .3s}
+.work:hover{transform:translateY(-6px)}
+.work.hide{display:none}
+.thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative;color:#fff}
+.thumb .play{width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);display:grid;place-items:center;transition:transform .3s;font-size:1.2rem;padding-left:4px}
+.work:hover .play{transform:scale(1.15)}
+.work .meta{padding:16px 18px}
+.work .meta small{color:var(--accent);font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.work .meta h4{margin-top:2px}
+.note{margin-top:26px;font-size:.85rem;color:var(--muted)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;place-items:center;z-index:300;padding:20px}
+.modal.open{display:grid;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.modal-box{background:var(--card);border-radius:20px;max-width:560px;width:100%;padding:30px;border:1px solid var(--line);text-align:center}
+.modal-box .thumb{border-radius:14px;margin-bottom:18px}
+.modal-box p{color:var(--muted);margin:10px 0 20px}
+
+/* contact */
+.contact-box{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:64px 24px;position:relative;overflow:hidden}
+.contact-box::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,var(--accent2),transparent 30%);opacity:.12;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.contact-box>*{position:relative}
+.contact-box .sub{margin:0 auto 30px}
+.socials{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+footer{padding:30px 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+#toTop{position:fixed;right:20px;bottom:20px;opacity:0;pointer-events:none;transition:.3s;z-index:90}
+#toTop.show{opacity:1;pointer-events:auto}
+
+/* responsive */
+@media(max-width:820px){
+  section{padding:72px 0}
+  .about{grid-template-columns:1fr}
+  .avatar{max-width:260px}
+  #menuBtn{display:inline-block}
+  .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px 0;gap:22px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s}
+  .links.open{transform:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header>
+  <nav class="container">
+    <a href="#home" class="logo">Ramanan<span>.</span></a>
+    <ul class="links" id="links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Software</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button></li>
+    </ul>
+    <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <span class="badge"><span class="dot"></span> Available for collaborations</span>
+    <h1>Hi, I'm <span class="grad-text">Ramanan</span></h1>
+    <p class="role">Professional <b id="typed"></b><span class="caret"></span></p>
+    <p class="sub">I turn raw footage into stories that hold attention, with sharp cuts, clean pacing and polished colour.</p>
+    <div class="cta">
+      <a href="#work" class="btn primary">View my work →</a>
+      <a href="#contact" class="btn ghost">Let's collaborate</a>
+    </div>
+    <div class="timeline" aria-hidden="true">
+      <div class="ruler"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
+      <div class="track"><div class="clip c1" style="flex:3"></div><div class="clip c2" style="flex:2"></div><div class="clip c3" style="flex:4"></div><div class="clip c1" style="flex:1.5"></div></div>
+      <div class="track"><div class="clip c4" style="flex:1.5"></div><div class="clip c3" style="flex:3"></div><div class="clip c2" style="flex:2.5"></div><div class="clip c4" style="flex:2"></div></div>
+      <div class="track"><div class="clip c2" style="flex:4"></div><div class="clip c1" style="flex:2"></div><div class="clip c3" style="flex:2"></div></div>
+      <div class="playhead"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about">
+    <div class="avatar reveal">R</div>
+    <div class="reveal">
+      <span class="eyebrow">About</span>
+      <h2>Editing that tells the story</h2>
+      <p>I'm Ramanan, a professional video editor. I work across quick-turnaround social content and longer, more detailed projects, choosing the right tool for each job so the final cut feels intentional.</p>
+      <p>Whether it's a fast reel or a project that needs careful timeline work and colour grading, I focus on rhythm, clarity and visual polish.</p>
+      <div class="facts">
+        <div class="fact"><b>Role</b>Video Editor</div>
+        <div class="fact"><b>Tools</b>CapCut · Premiere Pro · DaVinci Resolve</div>
+        <div class="fact"><b>Focus</b>Storytelling &amp; Colour</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="bg2">
+  <div class="container">
+    <span class="eyebrow reveal">Skills &amp; Software</span>
+    <h2 class="reveal">Industry-standard editing suites</h2>
+    <p class="sub reveal">The right tool for every kind of project, from fast edits to full timeline builds and advanced grading.</p>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="sw" style="background:linear-gradient(135deg,#ff4d6d,#ff8a5c)">Cc</div>
+        <h3>CapCut</h3>
+        <p>Perfect for quick turnaround projects: reels, shorts and social-first content delivered fast.</p>
+        <div class="bar-label"><span>Speed &amp; social edits</span></div>
+        <div class="bar"><i data-w="92%"></i></div>
+      </article>
+      <article class="card reveal">
+        <div class="sw" style="background:linear-gradient(135deg,#5a3fff,#9b7bff)">Pr</div>
+        <h3>Premiere Pro</h3>
+        <p>Comprehensive timeline editing for structured, multi-layer projects with precise control.</p>
+        <div class="bar-label"><span>Timeline editing</span></div>
+        <div class="bar"><i data-w="90%"></i></div>
+      </article>
+      <article class="card reveal">
+        <div class="sw" style="background:linear-gradient(135deg,#e0a030,#ff6b3d)">Dr</div>
+        <h3>DaVinci Resolve</h3>
+        <p>Advanced colour grading to give footage a consistent, cinematic and professional look.</p>
+        <div class="bar-label"><span>Colour grading</span></div>
+        <div class="bar"><i data-w="88%"></i></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="container">
+    <span class="eyebrow reveal">Portfolio</span>
+    <h2 class="reveal">Selected work</h2>
+    <p class="sub reveal">A preview of what I create. Watch the full videos on my Instagram and YouTube.</p>
+    <div class="filters reveal" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="reels">Reels</button>
+      <button data-f="long">Long-form</button>
+      <button data-f="grade">Colour Grading</button>
+    </div>
+    <div class="grid" id="grid">
+      <div class="work reveal" data-c="reels" data-t="Project 01">
+        <div class="thumb" style="background:linear-gradient(135deg,#ff4d6d,#7c5cff)"><div class="play">▶</div></div>
+        <div class="meta"><small>Reel</small><h4>Project 01</h4></div>
+      </div>
+      <div class="work reveal" data-c="long" data-t="Project 02">
+        <div class="thumb" style="background:linear-gradient(135deg,#2bb5a0,#3d5afe)"><div class="play">▶</div></div>
+        <div class="meta"><small>Long-form</small><h4>Project 02</h4></div>
+      </div>
+      <div class="work reveal" data-c="grade" data-t="Project 03">
+        <div class="thumb" style="background:linear-gradient(135deg,#e0a030,#c2185b)"><div class="play">▶</div></div>
+        <div class="meta"><small>Colour Grading</small><h4>Project 03</h4></div>
+      </div>
+      <div class="work reveal" data-c="reels" data-t="Project 04">
+        <div class="thumb" style="background:linear-gradient(135deg,#7c5cff,#00bcd4)"><div class="play">▶</div></div>
+        <div class="meta"><small>Reel</small><h4>Project 04</h4></div>
+      </div>
+      <div class="work reveal" data-c="long" data-t="Project 05">
+        <div class="thumb" style="background:linear-gradient(135deg,#ff6b3d,#7c5cff)"><div class="play">▶</div></div>
+        <div class="meta"><small>Long-form</small><h4>Project 05</h4></div>
+      </div>
+      <div class="work reveal" data-c="grade" data-t="Project 06">
+        <div class="thumb" style="background:linear-gradient(135deg,#43a047,#1e88e5)"><div class="play">▶</div></div>
+        <div class="meta"><small>Colour Grading</small><h4>Project 06</h4></div>
+      </div>
+    </div>
+    <p class="note">Tip: replace the project titles and gradient thumbnails with your own videos or images.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg2">
+  <div class="container">
+    <div class="contact-box reveal">
+      <span class="eyebrow">Connect &amp; Collaborate</span>
+      <h2>Let's make something great</h2>
+      <p class="sub">Check out my latest work on Instagram and YouTube. Get in touch for upcoming project collaborations or footage sharing.</p>
+      <div class="socials">
+        <!-- Replace the # with your real links -->
+        <a class="btn primary" href="#" target="_blank" rel="noopener" id="ig">Instagram</a>
+        <a class="btn ghost" href="#" target="_blank" rel="noopener" id="yt">YouTube</a>
+        <a class="btn ghost" href="mailto:your-email@example.com">Share Footage</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Ramanan · Professional Video Editor</footer>
+
+<button class="icon-btn" id="toTop" aria-label="Back to top">↑</button>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="thumb" id="mThumb"><div class="play">▶</div></div>
+    <h3 id="mTitle"></h3>
+    <p>Full videos live on my channels. Tap below to watch.</p>
+    <a class="btn primary" href="#" target="_blank" rel="noopener" id="mLink">Watch on YouTube</a>
+    <button class="btn ghost" id="mClose">Close</button>
+  </div>
+</div>
+
+<script>
+// Year
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Typing effect
+const words = ['Video Editor','Storyteller','Colour Grader'];
+const el = document.getElementById('typed');
+let w=0,c=0,del=false;
+(function type(){
+  const word = words[w];
+  el.textContent = word.slice(0,c);
+  if(!del && c<word.length){c++;setTimeout(type,90);}
+  else if(!del){del=true;setTimeout(type,1400);}
+  else if(c>0){c--;setTimeout(type,45);}
+  else{del=false;w=(w+1)%words.length;setTimeout(type,300);}
+})();
+
+// Theme toggle (remembers choice when storage is available)
+const root=document.documentElement, tBtn=document.getElementById('themeBtn');
+try{const s=localStorage.getItem('theme'); if(s){root.dataset.theme=s;}}catch(e){}
+const syncIcon=()=>tBtn.textContent=root.dataset.theme==='light'?'☀':'☾';
+syncIcon();
+tBtn.onclick=()=>{
+  root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
+  try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}
+  syncIcon();
+};
+
+// Mobile menu
+const links=document.getElementById('links');
+document.getElementById('menuBtn').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+// Scroll reveal + skill bars
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.classList.add('in');
+    e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w);
+    io.unobserve(e.target);
+  }
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+
+// Progress bar, back-to-top, active nav
+const prog=document.getElementById('progress'), top=document.getElementById('toTop');
+const secs=[...document.querySelectorAll('main section')], navA=[...links.querySelectorAll('a')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  top.classList.toggle('show',h.scrollTop>600);
+  let cur=secs[0].id;
+  secs.forEach(s=>{if(h.scrollTop+120>=s.offsetTop)cur=s.id;});
+  navA.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+// Work filter
+const fb=document.querySelectorAll('#filters button'), items=document.querySelectorAll('.work');
+fb.forEach(b=>b.onclick=()=>{
+  fb.forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  items.forEach(i=>i.classList.toggle('hide',b.dataset.f!=='all'&&i.dataset.c!==b.dataset.f));
+});
+
+// Modal
+const modal=document.getElementById('modal');
+items.forEach(i=>i.onclick=()=>{
+  document.getElementById('mTitle').textContent=i.dataset.t;
+  document.getElementById('mThumb').style.background=i.querySelector('.thumb').style.background;
+  document.getElementById('mLink').href=document.getElementById('yt').href;
+  modal.classList.add('open');
+});
+const close=()=>modal.classList.remove('open');
+document.getElementById('mClose').onclick=close;
+modal.onclick=e=>{if(e.target===modal)close();};
+addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+</script>
+</body>
+</html>
